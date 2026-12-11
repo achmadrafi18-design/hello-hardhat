@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Nama | Achmad Rafi |
-| NIM | (isi NIM) |
+| NIM | 2313000018 |
 
 ## 1. Nama dan NIM
 Lihat tabel di atas.
