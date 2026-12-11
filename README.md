@@ -2,16 +2,16 @@
 
 | | |
 |---|---|
-| Nama | **(isi)** |
-| NIM | **(isi)** |
-
-> Output di bawah berasal dari lingkungan Linux tempat proyek ini dibuat. **Butir bertanda 📸 wajib kamu ambil sendiri** di laptopmu (WSL dan Remix tidak bisa dijalankan dari sana). Ganti juga versi Node/npm dan `pwd` dengan output di laptopmu.
+| Nama | Achmad Rafi |
+| NIM | (isi NIM) |
 
 ## 1. Nama dan NIM
 Lihat tabel di atas.
 
-## 2. 📸 `wsl --list --verbose`
-Jalankan di PowerShell, lalu tempel screenshot. Harus terlihat `Ubuntu  Running  2`.
+## 2. `wsl --list --verbose`
+Ubuntu terpasang dengan WSL versi 2.
+
+![wsl --list --verbose dan versi Node/npm](bukti/screenshot/ss-npm-nvm-git.png)
 
 ## 3. Versi Node.js dan npm
 ```
@@ -19,17 +19,16 @@ $ node --version
 v22.23.5
 $ npm --version
 10.9.9
-$ npx hardhat --version
-3.25.0
 ```
-(minimal Node v22.13.0)
+Node.js dipasang melalui nvm (`command -v nvm` → `nvm`), memenuhi syarat minimal v22.13.0.
 
 ## 4. `npx hardhat compile`
 ```
-$ npx hardhat compile
-Compiled 1 Solidity file with solc 0.8.39 (evm target: osaka)
+Downloading solc 0.8.39
+Downloading solc 0.8.39 (WASM build)
+
+Compiled 3 Solidity files with solc 0.8.39 (evm target: osaka)
 ```
-(Counter.sol + Counter.t.sol sudah dikompilasi sebelumnya; output kompilasi pertama: `Compiled 2 Solidity files with solc 0.8.39`.)
 
 ## 5. `npx hardhat test`
 ```
@@ -50,54 +49,47 @@ Running node:test tests
 
 8 passing (3 solidity, 5 nodejs)
 ```
-Lengkap: `bukti/compile-test.txt`. `test/HelloBlockchain.ts` adalah test tambahan untuk contract yang dipindahkan dari Remix (bagian 9).
+`test/HelloBlockchain.ts` adalah test untuk contract yang dipindahkan dari Remix.
 
-## 6. 📸 Contract berhasil di-deploy pada Remix VM
-Ikuti panduan bagian 7.3–7.5 di https://app.remix.live. Isi `contracts/HelloBlockchain.sol` di repo ini sama persis dengan yang di panduan.
+## 6. Contract berhasil di-deploy pada Remix VM
+`HelloBlockchain.sol` dikompilasi dengan pragma `^0.8.24` dan di-deploy ke Remix VM (Osaka).
 
-## 7. 📸 `setMessage()` dan nilai `message` terbaru
-Screenshot pemanggilan `setMessage` (mis. "Halo dari Remix") dan getter `message` sesudahnya.
+![Deploy di Remix VM](bukti/screenshot/remix-ijo.png)
 
-Pembanding dari Hardhat node lokal (bagian 10, `bukti/deploy-localhost.txt`):
+## 7. `setMessage()` dan nilai `message` terbaru
+`setMessage("Halo dari Remix")` berhasil (transaksi bertanda centang hijau) dan `message` berubah menjadi `Halo dari Remix`. Percobaan `setMessage` dengan teks kosong ditolak dengan alasan `"empty message"` (revert), sesuai `require` di contract.
+
+![setMessage dan message terbaru](bukti/screenshot/ss-remix.png)
+
+## 8. Lokasi folder proyek
 ```
-$ npx hardhat ignition deploy ignition/modules/HelloBlockchain.ts --network localhost
-[ HelloBlockchainModule ] successfully deployed 🚀
-HelloBlockchainModule#HelloBlockchain - 0x5FbDB2315678afecb367f032d93F642f64180aa3
+$ pwd
+/home/rafi/blockchain-lab/hello-hardhat
+```
+![pwd](bukti/screenshot/ss-butir8.png)
 
-$ npx hardhat run scripts/read-message.ts --network localhost
-message(): Halo dari Hardhat node lokal
-```
+VS Code terhubung ke WSL (`WSL: Ubuntu` di pojok kiri bawah):
 
-## 8. Lokasi folder proyek (`pwd`)
-```
-/home/<username>/blockchain-lab/hello-hardhat
-```
-(Harus di bawah `/home/...`, bukan `/mnt/c/...`.)
+![VS Code WSL: Ubuntu](bukti/screenshot/ss-wslubuntu-vscode.png)
 
 ## 9. Kendala dan penyelesaian
-**Kendala:** `npx hardhat compile` gagal dengan `HHE905: Couldn't download compiler version list` karena jaringan tidak bisa menjangkau `binaries.soliditylang.org`.
-**Penyelesaian:** memasang compiler WASM dari registry npm (`npm install solc@0.8.39` di folder terpisah), lalu menambahkan opsi `SOLC_PATH` di `hardhat.config.ts` yang mengisi field `path` compiler bila variabel itu diset:
-```bash
-export SOLC_PATH=~/solc-cache/v0839/node_modules/solc/soljson.js
-npx hardhat compile
-```
-Tanpa `SOLC_PATH`, Hardhat mengunduh compiler seperti biasa.
+**Kendala:** saat menempel beberapa perintah sekaligus ke terminal Ubuntu, muncul karakter `^[[200~` di depan perintah sehingga muncul `mkdir: command not found`, dan baris-baris berikutnya terbaca sebagai jawaban untuk pertanyaan `unzip` ("replace ...?").
 
-> Jika di laptopmu kendalanya berbeda (mis. `nvm: command not found`, VS Code terbuka sebagai Windows, dll.), tulis kendalamu sendiri di sini.
+**Penyelesaian:** menempel perintah satu per satu, memeriksa awal baris sebelum menekan Enter, dan memindahkan folder yang sudah ada dengan `mv` sebelum mengekstrak ulang.
 
-## Checklist (panduan bagian 16)
-- [ ] 📸 `wsl --list --verbose` → Ubuntu versi 2
-- [ ] Proyek di `/home/<username>/...`
+## Checklist
+- [x] `wsl --list --verbose` menunjukkan Ubuntu versi 2
+- [x] Proyek berada di `/home/rafi/...`, bukan `/mnt/c/...`
 - [x] `node --version` ≥ v22.13.0
 - [x] `npm --version` berhasil
-- [ ] 📸 VS Code menunjukkan `WSL: Ubuntu`
+- [x] VS Code menunjukkan `WSL: Ubuntu`
 - [x] `npx hardhat --help` berhasil
 - [x] `npx hardhat compile` berhasil
 - [x] `npx hardhat test` berhasil
-- [ ] 📸 Remix mengompilasi `HelloBlockchain.sol`
-- [ ] 📸 Contract di-deploy ke Remix VM
-- [ ] 📸 `setMessage()` menghasilkan transaksi sukses
+- [x] Remix dapat mengompilasi `HelloBlockchain.sol`
+- [x] Contract dapat di-deploy ke Remix VM
+- [x] `setMessage()` menghasilkan transaksi sukses
 - [x] File `.sol` sudah dibackup di proyek Hardhat (`contracts/HelloBlockchain.sol`)
-- [ ] (opsional) Integrasi Remix–Hardhat Provider
+- [ ] Integrasi Remix–Hardhat Provider (opsional, tidak dikerjakan)
 
-Tidak ada private key, seed phrase, atau token di repo ini. (Private key yang dicetak `npx hardhat node` adalah akun uji publik dan tidak disertakan.)
+Tidak ada private key, seed phrase, atau token di repo ini.
