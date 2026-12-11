@@ -1,0 +1,28 @@
+$ npx hardhat compile
+
+Compiled 1 Solidity file with solc 0.8.39 (evm target: osaka)
+
+$ npx hardhat test
+No contracts to compile
+
+Running Solidity tests
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+Running node:test tests
+
+  Counter
+    ✔ Should emit the Increment event when calling the inc() function
+    ✔ The sum of the Increment events should match the current value
+
+  HelloBlockchain
+    ✔ mempunyai pesan awal
+    ✔ setMessage mengubah pesan dan emit MessageChanged
+    ✔ menolak pesan kosong dan pesan lama tetap
+
+
+8 passing (3 solidity, 5 nodejs)
+

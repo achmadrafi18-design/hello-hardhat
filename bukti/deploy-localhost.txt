@@ -1,0 +1,28 @@
+$ npx hardhat ignition deploy ignition/modules/HelloBlockchain.ts --network localhost
+
+
+Hardhat Ignition starting for [ HelloBlockchainModule ]...
+Hardhat Ignition 🚀
+
+Deploying [ HelloBlockchainModule ]
+
+Batch #1
+  Executing HelloBlockchainModule#HelloBlockchain...
+  Executed HelloBlockchainModule#HelloBlockchain
+
+Batch #2
+  Executing HelloBlockchainModule#HelloBlockchain.setMessage...
+  Executed HelloBlockchainModule#HelloBlockchain.setMessage
+
+[ HelloBlockchainModule ] successfully deployed 🚀
+
+Deployed Addresses
+
+HelloBlockchainModule#HelloBlockchain - 0x5FbDB2315678afecb367f032d93F642f64180aa3
+
+$ npx hardhat run scripts/read-message.ts --network localhost
+
+
+HelloBlockchain: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+message(): Halo dari Hardhat node lokal
+WARNING: hre.network.connect() is deprecated and will be removed in a future version. Use hre.network.create() or hre.network.getOrCreate() instead.
