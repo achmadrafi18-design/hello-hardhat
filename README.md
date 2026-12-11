@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Nama | Achmad Rafi |
-| NIM | (isi NIM) |
+| Nama | Achmad Rafi | Ferdian Dwi Fitama |
+| NIM | 2313000018 | 2313000004 |
 
 ## 1. Nama dan NIM
 Lihat tabel di atas.
